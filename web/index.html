@@ -23,7 +23,7 @@
         ><span>subnet<span class="brand-light"> / IPv4</span></span></a
       >
       <nav aria-label="Navegação principal">
-        <span class="version">v1.0</span
+        <span class="version">v1.0.1</span
         ><a
           href="https://github.com/LeoDevsn/subnetting-calculator"
           target="_blank"
@@ -253,18 +253,30 @@
                 ><span class="chevron" aria-hidden="true">＋</span>
               </summary>
               <div class="didactic-body">
-                <h3>Uma rede em 32 bits</h3>
-                <p>Verde representa a rede. Cinza representa os hosts.</p>
-                <div
-                  class="binary"
-                  id="binary"
-                  aria-label="Representação binária do IPv4"
-                ></div>
-                <div class="binary-legend">
-                  <span><i></i> Rede: <b id="network-bits">26</b> bits</span
-                  ><span><i></i> Hosts: <b id="host-bits">6</b> bits</span>
-                </div>
-                <ol id="steps"></ol>
+                <h3>Cálculo por octetos e blocos</h3>
+                <p>
+                  Acompanhe cada conta com os valores do IPv4 informado, da
+                  separação dos octetos até a classificação.
+                </p>
+                <ol
+                  id="steps"
+                  aria-label="Cálculos detalhados por octetos"
+                ></ol>
+                <details class="binary-panel">
+                  <summary>Ver também a divisão em 32 bits</summary>
+                  <div class="binary-content">
+                    <p>Verde representa a rede. Cinza representa os hosts.</p>
+                    <div
+                      class="binary"
+                      id="binary"
+                      aria-label="Representação binária do IPv4"
+                    ></div>
+                    <div class="binary-legend">
+                      <span><i></i> Rede: <b id="network-bits">26</b> bits</span
+                      ><span><i></i> Hosts: <b id="host-bits">6</b> bits</span>
+                    </div>
+                  </div>
+                </details>
               </div>
             </details>
             <div class="result-actions">

@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from .core import calculate, detailed_steps
+from . import __version__
 
 
 def valid_partial_ip(value: str) -> bool:
@@ -100,7 +101,7 @@ def main(argv=None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if not stream.isatty() and hasattr(stream, 'reconfigure'):
             stream.reconfigure(encoding='utf-8')
-    parser = argparse.ArgumentParser(description="Calculadora IPv4 e Subnetting v1.0")
+    parser = argparse.ArgumentParser(description=f"Calculadora IPv4 e Subnetting v{__version__}")
     parser.add_argument("--ip", help="IPv4 decimal, sem zeros à esquerda")
     parser.add_argument("--prefix", help="prefixo de 0 a 32")
     parser.add_argument("--details", action="store_true", help="exibir cálculos")
@@ -122,7 +123,7 @@ def main(argv=None) -> int:
                 print("\n===== CÁLCULOS DETALHADOS =====")
                 print("\n".join(detailed_steps(result)))
         return 0
-    print("===== CALCULADORA IPv4 v1.0 =====")
+    print(f"===== CALCULADORA IPv4 v{__version__} =====")
     print("Use pontos entre octetos. Backspace apaga. Ctrl+C encerra.")
     try:
         while True:

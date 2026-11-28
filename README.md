@@ -98,6 +98,26 @@ Entrada: **192.168.10.130/26**
 
 ## Como os cálculos funcionam
 
+### Modo didático: a sequência do código original
+
+Na versão **1.0.1**, o site e o terminal retomam os cálculos por octetos e blocos de Leonardo Santos, preservados em [`legacy/main_original.py`](legacy/main_original.py). O passo a passo executa a separação dos octetos, a seleção do octeto de cálculo, a potência de 2 para o bloco, `256 - bloco`, a montagem da máscara, a divisão inteira para encontrar o intervalo e as cópias das listas para preencher rede e broadcast. Cada etapa mostra as contas intermediárias com o IPv4 informado.
+
+Para **192.168.106.25/22**, por exemplo:
+
+1. O cálculo é no **3º octeto**, pois `/22` está entre `/17` e `/23`.
+2. Bits restantes nesse octeto: `24 - 22 = 2`.
+3. Bloco: `2 ** 2 = 4`. Valor da máscara: `256 - 4 = 252`.
+4. Máscara parcial: `[0, 0, 252, 0]`; completa: `[255, 255, 252, 0]`.
+5. Octeto selecionado: `106`. Divisão inteira: `106 // 4 = 26`.
+6. Início: `26 × 4 = 104`. Fim: `104 + 4 - 1 = 107`.
+7. Cópia para a rede: `[192, 168, 104, 25]`; preenchendo o último octeto: `[192, 168, 104, 0]`.
+8. Cópia para o broadcast: `[192, 168, 107, 25]`; preenchendo o último octeto: `[192, 168, 107, 255]`.
+9. Rede: **192.168.104.0**. Broadcast: **192.168.107.255**. Hosts: **192.168.104.1** a **192.168.107.254**.
+
+A visualização binária é opcional, ao final das etapas. No Python, `didactic_steps()` usa as mesmas operações do código original, incluindo `.copy()` e `".".join()`. No JavaScript, `web/didactic.js` reproduz a sequência; as duas versões são comparadas nos testes.
+
+### Núcleo de cálculo
+
 A implementação calcula os resultados explicitamente. `ipaddress` é a referência dos testes, sem substituir a matemática do núcleo.
 
 1. Separe os octetos e valide sua escrita decimal.
@@ -146,7 +166,7 @@ A classificação **Host utilizável** descreve a posição do IPv4 dentro da su
 | `//` | Encontrar a posição do bloco e separar octetos de um inteiro. |
 | `%` | Obter cada octeto ao converter o inteiro em IPv4. |
 | `**` | Calcular potências de 2 e de 256. |
-| `.copy()` | No código inicial, copiar as listas usadas para rede e broadcast; preservado em `legacy/main_original.py`. O núcleo atual trabalha com inteiros. |
+| `.copy()` | Copiar as listas de octetos para montar rede e broadcast no passo a passo, como no código original. |
 | `".".join()` | Montar um IPv4 a partir de seus octetos. |
 | `def` | Criar funções pequenas para validação, cálculo e apresentação. |
 | `return` | Retornar valores, encerrar funções e comunicar o código de saída. |

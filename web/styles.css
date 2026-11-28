@@ -573,16 +573,18 @@ details[open] .chevron {
   transform: rotate(45deg);
 }
 .didactic-body {
-  padding: 4px 16px 18px;
+  padding: 8px 16px 20px;
   border-top: 1px solid var(--line);
   background: #fcfdf9;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 .didactic-body h3 {
-  font-size: 13px;
+  font-size: 1.125rem;
 }
 .didactic-body p {
-  font-size: 11px;
-  color: var(--muted);
+  font-size: 1rem;
+  color: #42564a;
 }
 .binary {
   display: flex;
@@ -622,15 +624,49 @@ details[open] .chevron {
   background: #d5dad3;
 }
 .didactic-body ol {
-  padding-left: 18px;
+  padding: 0;
   margin: 0;
-  font-size: 11px;
-  color: #56655b;
-  line-height: 1.85;
+  list-style: none;
 }
 .didactic-body li {
-  margin: 8px 0;
+  margin: 0;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
+}
+.didactic-body h4 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.didactic-body li p {
+  margin: 0 0 12px;
+}
+.didactic-calculations {
+  background: #f0f5e9;
+  border-left: 3px solid #799967;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.didactic-calculations code {
+  font: 0.875rem/1.7 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #263e2f;
+}
+.binary-panel {
+  margin-top: 22px;
+}
+.binary-panel summary {
+  font-size: 0.875rem;
+}
+.binary-content {
+  padding: 0 12px 8px;
+}
+.binary-panel .binary-legend {
+  font-size: 0.8125rem;
+  flex-wrap: wrap;
 }
 .result-actions {
   display: flex;

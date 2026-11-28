@@ -35,7 +35,7 @@ test("service worker usa cache offline e preserva caches de outras aplicações"
       }),
       keys: async () => [
         "subnet-ipv4-v0",
-        "subnet-ipv4-v1.0.0",
+        "subnet-ipv4-v1.0.1",
         "other-application",
       ],
       delete: async (key) => {

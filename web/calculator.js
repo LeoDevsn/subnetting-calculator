@@ -78,7 +78,7 @@ export function calculate(ip, prefix) {
 
 export function formatResult(r) {
   return [
-    `Calculadora IPv4 e Subnetting v1.0`,
+    `Calculadora IPv4 e Subnetting v1.0.1`,
     `IPv4: ${r.ip}/${r.prefix}`,
     `Rede: ${r.cidr}`,
     `Máscara: ${r.mask}`,

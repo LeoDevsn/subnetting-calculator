@@ -6,6 +6,7 @@ Em 28/10/2026, os workflows de testes passaram também nos runners Windows e Lin
 
 ## Verificações automatizadas
 
+- Modo didático v1.0.1: reprodução do exemplo `192.168.106.25/22`, com máscara parcial, divisão inteira, início/fim do bloco e listas antes/depois do preenchimento. As etapas em Python e JavaScript são comparadas em 99 combinações que cobrem todos os prefixos, incluindo `/0`, `/31`, `/32` e limites de octetos.
 - Núcleo Python: cinco IPv4 de borda para cada prefixo `/0` a `/32`, mais mil casos aleatórios com semente fixa. **1.165 comparações** com `ipaddress`.
 - Núcleo JavaScript: **561 comparações** com os mesmos resultados estruturados do Python, incluindo endereços acima de `2³¹` e os limites `0` e `2³² - 1`.
 - Validação de entradas: octetos extras ou ausentes, vazios, valores acima de 255, sinais, frações, Unicode, zeros à esquerda e CIDR fora da faixa.

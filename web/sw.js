@@ -1,9 +1,10 @@
-const CACHE = "subnet-ipv4-v1.0.0";
+const CACHE = "subnet-ipv4-v1.0.1";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./calculator.js",
+  "./didactic.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",

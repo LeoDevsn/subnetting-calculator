@@ -2,9 +2,9 @@ import {
   calculate,
   validateIP,
   validatePrefix,
-  toInt,
   formatResult,
 } from "./calculator.js";
+import { didacticSteps } from "./didactic.js";
 
 const $ = (id) => document.getElementById(id);
 const octets = [0, 1, 2, 3].map((i) => $(`octet-${i}`));
@@ -168,26 +168,26 @@ function render(r) {
       .map((o) => Number(o).toString(2).padStart(8, "0"))
       .join(".")} . ${r.prefix} bits de rede e ${r.host_bits} bits de host.`,
   );
-  const steps = [
-    `Bits de host: 32 − ${r.prefix} = ${r.host_bits}.`,
-    `Total de endereços: 2 elevado a ${r.host_bits} = ${r.total.toLocaleString("pt-BR")}.`,
-    `Máscara: ${r.mask}. Os ${r.prefix} primeiros bits são 1; os demais são 0.`,
-    `Rede: piso(${toInt(r.ip)} ÷ ${r.total}) × ${r.total} = ${toInt(r.network)} → ${r.network}.`,
-    `Último endereço: rede + ${r.total} − 1 = ${r.last_address}.`,
-    r.prefix <= 30
-      ? `Hosts: ${r.total} − 2 = ${r.hosts.toLocaleString("pt-BR")}. Reservamos a rede e o broadcast.`
-      : r.note,
-  ];
-  if (r.block_octet) {
-    const octet = Number(r.ip.split(".")[r.block_octet - 1]);
-    steps.push(
-      `Bloco no ${r.block_octet}º octeto: ${r.block}. Início do bloco: piso(${octet} ÷ ${r.block}) × ${r.block} = ${Math.floor(octet / r.block) * r.block}.`,
-    );
-  }
   $("steps").replaceChildren(
-    ...steps.map((text) =>
-      Object.assign(document.createElement("li"), { textContent: text }),
-    ),
+    ...didacticSteps(r).map((step) => {
+      const item = document.createElement("li");
+      const title = Object.assign(document.createElement("h4"), {
+        textContent: step.title,
+      });
+      const explanation = Object.assign(document.createElement("p"), {
+        textContent: step.explanation,
+      });
+      const calculations = Object.assign(document.createElement("div"), {
+        className: "didactic-calculations",
+      });
+      calculations.append(
+        ...step.calculations.map((text) =>
+          Object.assign(document.createElement("code"), { textContent: text }),
+        ),
+      );
+      item.append(title, explanation, calculations);
+      return item;
+    }),
   );
   $("announcement").textContent =
     `Calculado: rede ${r.cidr}, ${r.hosts.toLocaleString("pt-BR")} hosts utilizáveis. ${r.classification}.`;
@@ -395,6 +395,15 @@ window.addEventListener("online", () =>
 );
 window.addEventListener("offline", () => connectionStatus());
 if ("serviceWorker" in navigator && window.isSecureContext) {
+  // Quem já tem a PWA recebe os arquivos novos após a troca do cache.
+  const alreadyControlled = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (alreadyControlled && !reloading) {
+      reloading = true;
+      window.location.reload();
+    }
+  });
   navigator.serviceWorker
     .register("./sw.js")
     .then(() => navigator.serviceWorker.ready)

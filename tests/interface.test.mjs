@@ -35,6 +35,22 @@ test("formulário, validação, colagem CIDR, histórico e casos especiais", asy
   };
   assert.equal($("network-address").textContent, "192.168.10.128");
   assert.equal($("hosts").textContent, "62");
+  set("192.168.106.25", "22");
+  const didacticText = $("steps").textContent;
+  assert.equal($("steps").querySelectorAll("h4").length, 14);
+  for (const text of [
+    "Calculando o bloco",
+    "106 // 4 = 26",
+    "[192, 168, 104, 25]",
+    "192.168.107.255",
+  ]) {
+    assert.ok(didacticText.includes(text), text);
+  }
+  assert.ok($("steps").querySelectorAll("code").length > 30);
+  assert.ok(
+    $("steps").compareDocumentPosition($("binary")) &
+      window.Node.DOCUMENT_POSITION_FOLLOWING,
+  );
   set("192.168.1.4", "31");
   assert.equal($("first-host").textContent, "192.168.1.4");
   assert.equal($("last-host").textContent, "192.168.1.5");
@@ -94,7 +110,9 @@ test("todos os arquivos offline e ícones do manifesto existem", async () => {
     ),
   );
   const sw = await readFile(new URL("../web/sw.js", import.meta.url), "utf8");
-  const assets = vm.runInNewContext(sw + '\nASSETS', { self: { addEventListener() {} } });
+  const assets = vm.runInNewContext(sw + "\nASSETS", {
+    self: { addEventListener() {} },
+  });
   for (const asset of assets) {
     const file = await readFile(
       new URL(

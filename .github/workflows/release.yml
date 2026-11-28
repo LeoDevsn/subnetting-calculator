@@ -35,5 +35,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view $env:GITHUB_REF_NAME
-          if ($LASTEXITCODE -ne 0) { gh release create $env:GITHUB_REF_NAME --title "Calculadora IPv4 $env:GITHUB_REF_NAME" --notes-file docs/RELEASE-v1.0.0.md }
+          if ($LASTEXITCODE -ne 0) {
+            $notesFile = "docs/RELEASE-$env:GITHUB_REF_NAME.md"
+            if (Test-Path $notesFile) { gh release create $env:GITHUB_REF_NAME --title "Calculadora IPv4 $env:GITHUB_REF_NAME" --notes-file $notesFile }
+            else { gh release create $env:GITHUB_REF_NAME --title "Calculadora IPv4 $env:GITHUB_REF_NAME" --generate-notes }
+          }
           gh release upload $env:GITHUB_REF_NAME artifacts/CalculadoraIPv4.exe artifacts/SHA256.txt --clobber
